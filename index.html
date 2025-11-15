@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Photo Gallery Slider</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="editor-container">
+        <!-- Top Navigation -->
+        <div class="top-nav">
+            <button class="nav-icon" id="back-btn">← Undo</button>
+            <h1 class="nav-title">Untitled Slide</h1>
+            <div class="nav-actions">
+                <button class="nav-action-btn save-btn">💾 Save</button>
+                <button class="nav-action-btn download-btn">⬇ Download</button>
+            </div>
+        </div>
+
+        <div class="editor-content">
+            <!-- Left Panel - Canvas -->
+            <div class="canvas-panel">
+                <div class="slide-nav left-nav">
+                    <button id="prev-btn" class="arrow-btn">←</button>
+                </div>
+
+                <div class="canvas-wrapper">
+                    <div class="slides-container" id="slides-container">
+                        <!-- Slides will be added here dynamically -->
+                    </div>
+                </div>
+
+                <div class="slide-nav right-nav">
+                    <button id="next-btn" class="arrow-btn">→</button>
+                </div>
+
+                <div class="slide-counter">
+                    <span id="current-slide">1</span> / <span id="total-slides">0</span>
+                </div>
+            </div>
+
+            <!-- Right Panel - Controls -->
+            <div class="controls-panel">
+                <div class="panel-section">
+                    <h3 class="section-title">Slide <span id="slide-number">1</span></h3>
+                </div>
+
+                <div class="panel-section">
+                    <label class="section-label">Upload Photo</label>
+                    <label for="photo-upload" class="upload-btn">+ Add Photo</label>
+                    <input type="file" id="photo-upload" accept="image/*" multiple hidden>
+                </div>
+
+                <div class="panel-section">
+                    <label class="section-label">Text Content</label>
+                    <textarea id="text-input" class="text-area" placeholder="Enter text..."></textarea>
+                </div>
+
+                <div class="panel-section">
+                    <button id="add-text-btn" class="btn-primary">Add Text</button>
+                </div>
+
+                <div class="panel-section">
+                    <label class="section-label">Text Color</label>
+                    <div class="color-picker-wrapper">
+                        <input type="color" id="text-color" value="#000000" class="color-picker">
+                        <span class="color-value" id="color-value">#000000</span>
+                    </div>
+                </div>
+
+                <div class="panel-section">
+                    <label class="section-label">Font Style</label>
+                    <select id="font-style" class="dropdown">
+                        <option value="Charm">Charm</option>
+                        <option value="Arial">Arial</option>
+                        <option value="Georgia">Georgia</option>
+                        <option value="Courier">Courier</option>
+                    </select>
+                </div>
+
+                <div class="panel-section">
+                    <label class="section-label">Font Weight</label>
+                    <select id="font-weight" class="dropdown">
+                        <option value="400">Regular</option>
+                        <option value="600">Bold</option>
+                        <option value="700">Extra Bold</option>
+                    </select>
+                </div>
+
+                <div class="panel-section">
+                    <label class="section-label">Font Size</label>
+                    <div class="input-with-unit">
+                        <input type="number" id="font-size" class="number-input" value="18" min="10" max="72">
+                        <span class="unit">px</span>
+                    </div>
+                </div>
+
+                <div class="panel-section">
+                    <button id="apply-btn" class="btn-primary" style="background: #28a745;">✓ Apply Changes</button>
+                </div>
+
+                <div class="panel-section">
+                    <button id="remove-text-btn" class="btn-primary" style="background: #dc3545;">✕ Remove Text</button>
+                </div>
+
+        <div class="info-bar">
+            Drag text on the photo to reposition it
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
